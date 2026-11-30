@@ -86,6 +86,12 @@
           "type": "string"
         }
       },
+      "required": [
+        "id",
+        "friendlyName",
+        "canTerminate",
+        "canActivate"
+      ],
       "type": "object"
     },
     "AppSources": {
@@ -164,6 +170,12 @@
           ]
         }
       },
+      "required": [
+        "key",
+        "label",
+        "type",
+        "credentialType"
+      ],
       "type": "object"
     },
     "AuthenticationFieldCredentialType": {
@@ -182,6 +194,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "type"
+      ],
       "type": "object"
     },
     "AuthenticationFieldInput": {
@@ -553,6 +568,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "updateStatus"
+      ],
       "type": "object"
     },
     "FirmwareVersion": {
@@ -622,6 +640,10 @@
           ]
         }
       },
+      "required": [
+        "id",
+        "friendlyName"
+      ],
       "type": "object"
     },
     "GetActiveContexts": {
@@ -1688,6 +1710,10 @@
           "type": "string"
         }
       },
+      "required": [
+        "label",
+        "canSet"
+      ],
       "type": "object"
     },
     "IPv4Config": {
@@ -1796,6 +1822,10 @@
           "description": "Where applicable, the static IPv4 configuration for this network interface."
         }
       },
+      "required": [
+        "canSet",
+        "dnsServerCount"
+      ],
       "type": "object"
     },
     "IPv4StaticConfigInput": {
@@ -2148,6 +2178,10 @@
           "type": "string"
         }
       },
+      "required": [
+        "key",
+        "friendlyName"
+      ],
       "type": "object"
     },
     "Label": {
@@ -2159,6 +2193,10 @@
           "type": "string"
         }
       },
+      "required": [
+        "label",
+        "canSet"
+      ],
       "type": "object"
     },
     "Metadata": {
@@ -2315,6 +2353,11 @@
           "description": "Details about the Wi-Fi connection for this network interface.\nIf this value is null, it is assumed that the network interface is a wired connection."
         }
       },
+      "required": [
+        "id",
+        "enabled",
+        "friendlyName"
+      ],
       "type": "object"
     },
     "NetworkInterfaceConfigInput": {
@@ -2448,6 +2491,9 @@
           ]
         }
       },
+      "required": [
+        "active"
+      ],
       "type": "object"
     },
     "Outputs": {
@@ -2992,6 +3038,9 @@
           ]
         }
       },
+      "required": [
+        "credentialType"
+      ],
       "type": "object"
     },
     "SNMPCredentialInput": {
@@ -3121,6 +3170,11 @@
           "type": "boolean"
         }
       },
+      "required": [
+        "enabled",
+        "readAccess",
+        "writeAccess"
+      ],
       "type": "object"
     },
     "SNMPv2CredentialsInput": {
@@ -3216,6 +3270,9 @@
           "description": "The user granted read-write access. Null if not configured."
         }
       },
+      "required": [
+        "enabled"
+      ],
       "type": "object"
     },
     "SNMPv3User": {
@@ -3255,6 +3312,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "username"
+      ],
       "type": "object"
     },
     "SNMPv3UserCredentials": {
@@ -3372,6 +3432,9 @@
           "type": "boolean"
         }
       },
+      "required": [
+        "muted"
+      ],
       "type": "object"
     },
     "SetAppSourcesActive": {
@@ -5311,6 +5374,12 @@
           "type": "integer"
         }
       },
+      "required": [
+        "value",
+        "step",
+        "min",
+        "max"
+      ],
       "type": "object"
     },
     "VideoPictureMode": {
@@ -5378,6 +5447,9 @@
           ]
         }
       },
+      "required": [
+        "level"
+      ],
       "type": "object"
     },
     "WakeOnLAN": {

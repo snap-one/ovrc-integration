@@ -59,6 +59,12 @@
           ]
         }
       },
+      "required": [
+        "key",
+        "label",
+        "type",
+        "credentialType"
+      ],
       "type": "object"
     },
     "AuthenticationFieldCredentialType": {
@@ -77,6 +83,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "type"
+      ],
       "type": "object"
     },
     "AuthenticationFieldInput": {
@@ -365,6 +374,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "updateStatus"
+      ],
       "type": "object"
     },
     "FirmwareVersion": {
@@ -434,6 +446,10 @@
           ]
         }
       },
+      "required": [
+        "id",
+        "friendlyName"
+      ],
       "type": "object"
     },
     "GetAuthentication": {
@@ -1369,6 +1385,10 @@
           "description": "Where applicable, the static IPv4 configuration for this network interface."
         }
       },
+      "required": [
+        "canSet",
+        "dnsServerCount"
+      ],
       "type": "object"
     },
     "IPv4StaticConfigInput": {
@@ -1483,6 +1503,9 @@
           ]
         }
       },
+      "required": [
+        "id"
+      ],
       "type": "object"
     },
     "IntegrationAuthentication": {
@@ -1516,6 +1539,10 @@
           "type": "string"
         }
       },
+      "required": [
+        "key",
+        "friendlyName"
+      ],
       "type": "object"
     },
     "Metadata": {
@@ -1672,6 +1699,11 @@
           "description": "Details about the Wi-Fi connection for this network interface.\nIf this value is null, it is assumed that the network interface is a wired connection."
         }
       },
+      "required": [
+        "id",
+        "enabled",
+        "friendlyName"
+      ],
       "type": "object"
     },
     "NetworkInterfaceConfigInput": {
@@ -1742,6 +1774,10 @@
           "description": "Configured encoding settings for the video stream."
         }
       },
+      "required": [
+        "id",
+        "friendlyName"
+      ],
       "type": "object"
     },
     "Profiles": {
@@ -1981,6 +2017,10 @@
           "type": "integer"
         }
       },
+      "required": [
+        "width",
+        "height"
+      ],
       "type": "object"
     },
     "SDDP": {
@@ -2061,6 +2101,9 @@
           ]
         }
       },
+      "required": [
+        "credentialType"
+      ],
       "type": "object"
     },
     "SNMPCredentialInput": {
@@ -2190,6 +2233,11 @@
           "type": "boolean"
         }
       },
+      "required": [
+        "enabled",
+        "readAccess",
+        "writeAccess"
+      ],
       "type": "object"
     },
     "SNMPv2CredentialsInput": {
@@ -2285,6 +2333,9 @@
           "description": "The user granted read-write access. Null if not configured."
         }
       },
+      "required": [
+        "enabled"
+      ],
       "type": "object"
     },
     "SNMPv3User": {
@@ -2324,6 +2375,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "username"
+      ],
       "type": "object"
     },
     "SNMPv3UserCredentials": {
