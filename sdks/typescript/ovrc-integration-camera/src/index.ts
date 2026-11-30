@@ -25,11 +25,11 @@ export type AuthenticationField = {
    * @description The credential type that best describes the kind
    *     of value stored in value.
    */
-  credentialType?: AuthenticationFieldCredentialType;
+  credentialType: AuthenticationFieldCredentialType;
   /** @description The unique identifier for this authentication field. */
-  key?: string;
+  key: string;
   /** @description A short, user-facing label describing this field. For example: "Password", "Access Token", etc... */
-  label?: string;
+  label: string;
   /**
    * @description The type of this authentication field, indicating how the value should be obtained or set.
    *     Pay close attention any specific requirements or constraints for the type being used.
@@ -41,7 +41,7 @@ export type AuthenticationField = {
    *     If an authentication method's fields list contains a field of type `PROMPT`, it must be the only field present in the list.
    * @enum {string}
    */
-  type?: "STRING" | "PROMPT";
+  type: "STRING" | "PROMPT";
   /**
    * @description The current value of this authentication field. This typically only applies for the STRING types, but
    *     may be populated for other authentication types as well.
@@ -65,7 +65,7 @@ export type AuthenticationFieldCredentialType = {
    *     - "APIKEY":
    * @enum {string}
    */
-  type?:
+  type:
     | "OTHER"
     | "USERNAME"
     | "CLIENTID"
@@ -179,7 +179,7 @@ export type FirmwareStatus = {
    *     - "FAILED": Indicates that the firmware update has failed.
    * @enum {string}
    */
-  updateStatus?: "UNSUPPORTED" | "READY" | "COMPLETE" | "INPROGRESS" | "FAILED";
+  updateStatus: "UNSUPPORTED" | "READY" | "COMPLETE" | "INPROGRESS" | "FAILED";
 };
 export type FirmwareVersion = {
   /** @description The current firmware version details for the device. */
@@ -198,9 +198,9 @@ export type FirmwareVersionDetails = {
   /** @description A url pointing to documentation for this firmware version. This is used for display purposes in the UI when listing available firmware versions, and can be used by the user to learn more about this firmware version before deciding to update. */
   documentationUrl?: string | null;
   /** @description A user-friendly name for this firmware version. This is used for display purposes in the UI when listing available firmware versions. */
-  friendlyName?: string;
+  friendlyName: string;
   /** @description A unique identifier for this firmware version. This is used when dispatching a firmware update to specify which version to update to. */
-  id?: string;
+  id: string;
   /**
    * Format: date-time
    * @description The date this firmware version was released.
@@ -489,7 +489,7 @@ export type ImageSettingsSource = {
    */
   currentDayNightMode?: "DAY" | "NIGHT" | "AUTO" | null;
   /** @description The id of the physical source on the camera. */
-  id?: string;
+  id: string;
   /** @description The clockwise rotation currently applied to the image, in degrees. */
   rotation?: number | null;
   /**
@@ -563,12 +563,12 @@ export type IPv4Settings = {
    * @description Whether this interface's IPv4 configuration can be changed right now, given the
    *     device's current state. Independent of enabled and canEnable on the interface.
    */
-  canSet?: boolean;
+  canSet: boolean;
   /**
    * @description The number of dns servers the network interface supports.
    *     This value may be at most 3.
    */
-  dnsServerCount?: number;
+  dnsServerCount: number;
   /** @description The configuration currently in effect on this network interface. */
   effective?: IPv4Config | null;
   /** @description Where applicable, the static IPv4 configuration for this network interface. */
@@ -596,8 +596,8 @@ export type IPv4StaticConfigInput = {
 };
 export type KeyValuePair = {
   canonicalId?: string | null;
-  friendlyName?: string;
-  key?: string;
+  friendlyName: string;
+  key: string;
 };
 export type Metadata = {
   dataAcquisition?: KeyValuePair[] | null;
@@ -641,11 +641,11 @@ export type NetworkInterface = {
    */
   canEnable?: boolean | null;
   /** @description Whether this network interface is currently enabled. */
-  enabled?: boolean;
+  enabled: boolean;
   /** @description A user-friendly name for this network interface, such as "Wi-Fi", "Ethernet", "eth0", etc... */
-  friendlyName?: string;
+  friendlyName: string;
   /** @description A unique identifier for this network interface. This is used when setting network configuration, if supported. */
-  id?: string;
+  id: string;
   /** @description The IPv4 settings for this network interface. */
   ipv4?: IPv4Settings | null;
   /** @description The network interface's mac address. */
@@ -696,9 +696,9 @@ export type Profile = {
    * @description A user-facing name for this streaming profile, used to identify
    *     the profile in source-selection interfaces. Must not be empty.
    */
-  friendlyName?: string;
+  friendlyName: string;
   /** @description A unique stable identifier for this profile. */
-  id?: string;
+  id: string;
   /** @description Configured encoding settings for the video stream. */
   video?: VideoEncoding | null;
 };
@@ -714,13 +714,13 @@ export type Resolution = {
    *     For example, a 1080p video rotated to 90 degrees would have a height of 1080.
    *     A 1080p video rotated to 0 degrees would have a height of 1080.
    */
-  height?: number;
+  height: number;
   /**
    * @description Number of pixels across the x-axis of the video image, prior to taking rotation into account.
    *     For example, a 1080p video rotated to 90 degrees would have a width of 1920.
    *     A 1080p video rotated to 0 degrees would have a width of 1920.
    */
-  width?: number;
+  width: number;
 };
 export type RPCError = {
   /** @description JSON-RPC 2.0 error code. Codes in the range -32768 to -32000 are reserved for pre-defined errors. */
@@ -942,7 +942,7 @@ export type SNMP = {
 };
 /** @description A secret value, such as a community string or passphrase. */
 export type SNMPCredential = {
-  credentialType?: AuthenticationFieldCredentialType;
+  credentialType: AuthenticationFieldCredentialType;
   /** @description Null if the device does not expose the value. */
   value?: string | null;
 };
@@ -974,11 +974,11 @@ export type SNMPEnabledInput = {
   v3Enabled?: boolean | null;
 };
 export type SNMPv2 = {
-  enabled?: boolean;
+  enabled: boolean;
   /** @description Whether a read-only community is configured. */
-  readAccess?: boolean;
+  readAccess: boolean;
   /** @description Whether a read-write community is configured. */
-  writeAccess?: boolean;
+  writeAccess: boolean;
 };
 /** @description Replaces the v1/v2c communities. */
 export type SNMPv2CredentialsInput = {
@@ -992,7 +992,7 @@ export type SNMPv3 = {
   authProtocols?:
     | ("MD5" | "SHA" | "SHA224" | "SHA256" | "SHA384" | "SHA512")[]
     | null;
-  enabled?: boolean;
+  enabled: boolean;
   /** @description The privacy protocols this device supports. */
   privProtocols?:
     | ("DES" | "TRIPLE_DES" | "AES128" | "AES192" | "AES256")[]
@@ -1040,7 +1040,7 @@ export type SNMPv3User = {
    * @enum {string|null}
    */
   privProtocol?: "DES" | "TRIPLE_DES" | "AES128" | "AES192" | "AES256" | null;
-  username?: string;
+  username: string;
 };
 export type SNMPv3UserCredentials = {
   authPassphrase?: SNMPCredential | null;

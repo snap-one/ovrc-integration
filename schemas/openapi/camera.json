@@ -56,6 +56,12 @@
             "type": "string"
           }
         },
+        "required": [
+          "key",
+          "label",
+          "type",
+          "credentialType"
+        ],
         "type": "object"
       },
       "AuthenticationFieldCredentialType": {
@@ -74,6 +80,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "type"
+        ],
         "type": "object"
       },
       "AuthenticationFieldInput": {
@@ -360,6 +369,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "updateStatus"
+        ],
         "type": "object"
       },
       "FirmwareVersion": {
@@ -417,6 +429,10 @@
             "type": "integer"
           }
         },
+        "required": [
+          "id",
+          "friendlyName"
+        ],
         "type": "object"
       },
       "GetAuthentication": {
@@ -1314,6 +1330,10 @@
             "nullable": true
           }
         },
+        "required": [
+          "canSet",
+          "dnsServerCount"
+        ],
         "type": "object"
       },
       "IPv4StaticConfigInput": {
@@ -1410,6 +1430,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "id"
+        ],
         "type": "object"
       },
       "IntegrationAuthentication": {
@@ -1439,6 +1462,10 @@
             "type": "string"
           }
         },
+        "required": [
+          "key",
+          "friendlyName"
+        ],
         "type": "object"
       },
       "Metadata": {
@@ -1575,6 +1602,11 @@
             "nullable": true
           }
         },
+        "required": [
+          "id",
+          "enabled",
+          "friendlyName"
+        ],
         "type": "object"
       },
       "NetworkInterfaceConfigInput": {
@@ -1637,6 +1669,10 @@
             "nullable": true
           }
         },
+        "required": [
+          "id",
+          "friendlyName"
+        ],
         "type": "object"
       },
       "Profiles": {
@@ -1898,6 +1934,10 @@
             "type": "integer"
           }
         },
+        "required": [
+          "width",
+          "height"
+        ],
         "type": "object"
       },
       "SDDP": {
@@ -1964,6 +2004,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "credentialType"
+        ],
         "type": "object"
       },
       "SNMPCredentialInput": {
@@ -2073,6 +2116,11 @@
             "type": "boolean"
           }
         },
+        "required": [
+          "enabled",
+          "readAccess",
+          "writeAccess"
+        ],
         "type": "object"
       },
       "SNMPv2CredentialsInput": {
@@ -2156,6 +2204,9 @@
             "nullable": true
           }
         },
+        "required": [
+          "enabled"
+        ],
         "type": "object"
       },
       "SNMPv3User": {
@@ -2191,6 +2242,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "username"
+        ],
         "type": "object"
       },
       "SNMPv3UserCredentials": {

@@ -77,6 +77,12 @@
             "type": "string"
           }
         },
+        "required": [
+          "id",
+          "friendlyName",
+          "canTerminate",
+          "canActivate"
+        ],
         "type": "object"
       },
       "AppSources": {
@@ -149,6 +155,12 @@
             "type": "string"
           }
         },
+        "required": [
+          "key",
+          "label",
+          "type",
+          "credentialType"
+        ],
         "type": "object"
       },
       "AuthenticationFieldCredentialType": {
@@ -167,6 +179,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "type"
+        ],
         "type": "object"
       },
       "AuthenticationFieldInput": {
@@ -536,6 +551,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "updateStatus"
+        ],
         "type": "object"
       },
       "FirmwareVersion": {
@@ -593,6 +611,10 @@
             "type": "integer"
           }
         },
+        "required": [
+          "id",
+          "friendlyName"
+        ],
         "type": "object"
       },
       "GetActiveContexts": {
@@ -1631,6 +1653,10 @@
             "type": "string"
           }
         },
+        "required": [
+          "label",
+          "canSet"
+        ],
         "type": "object"
       },
       "IPv4Config": {
@@ -1723,6 +1749,10 @@
             "nullable": true
           }
         },
+        "required": [
+          "canSet",
+          "dnsServerCount"
+        ],
         "type": "object"
       },
       "IPv4StaticConfigInput": {
@@ -2023,6 +2053,10 @@
             "type": "string"
           }
         },
+        "required": [
+          "key",
+          "friendlyName"
+        ],
         "type": "object"
       },
       "Label": {
@@ -2034,6 +2068,10 @@
             "type": "string"
           }
         },
+        "required": [
+          "label",
+          "canSet"
+        ],
         "type": "object"
       },
       "Metadata": {
@@ -2170,6 +2208,11 @@
             "nullable": true
           }
         },
+        "required": [
+          "id",
+          "enabled",
+          "friendlyName"
+        ],
         "type": "object"
       },
       "NetworkInterfaceConfigInput": {
@@ -2285,6 +2328,9 @@
             "type": "boolean"
           }
         },
+        "required": [
+          "active"
+        ],
         "type": "object"
       },
       "Outputs": {
@@ -2837,6 +2883,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "credentialType"
+        ],
         "type": "object"
       },
       "SNMPCredentialInput": {
@@ -2946,6 +2995,11 @@
             "type": "boolean"
           }
         },
+        "required": [
+          "enabled",
+          "readAccess",
+          "writeAccess"
+        ],
         "type": "object"
       },
       "SNMPv2CredentialsInput": {
@@ -3029,6 +3083,9 @@
             "nullable": true
           }
         },
+        "required": [
+          "enabled"
+        ],
         "type": "object"
       },
       "SNMPv3User": {
@@ -3064,6 +3121,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "username"
+        ],
         "type": "object"
       },
       "SNMPv3UserCredentials": {
@@ -3165,6 +3225,9 @@
             "type": "boolean"
           }
         },
+        "required": [
+          "muted"
+        ],
         "type": "object"
       },
       "SetAppSourcesActive": {
@@ -5058,6 +5121,12 @@
             "type": "integer"
           }
         },
+        "required": [
+          "value",
+          "step",
+          "min",
+          "max"
+        ],
         "type": "object"
       },
       "VideoPictureMode": {
@@ -5113,6 +5182,9 @@
             "type": "integer"
           }
         },
+        "required": [
+          "level"
+        ],
         "type": "object"
       },
       "WakeOnLAN": {
