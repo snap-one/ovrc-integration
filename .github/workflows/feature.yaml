@@ -13,7 +13,7 @@ permissions:
   packages: read # Needed to install npm packages from GitHub registry.
 jobs:
   build_test:
-    runs-on: ubuntu-latest-spot-use1
+    runs-on: ubuntu-latest
     name: Test
     env:
       GH_USER: ${{ github.actor }}
