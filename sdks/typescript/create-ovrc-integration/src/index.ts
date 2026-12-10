@@ -9,9 +9,14 @@ import packageJson from "../package.json";
 import { existsSync } from "node:fs";
 import { create } from "./create";
 
-const deviceCategories = {
-  Cameras: "camera",
-  Displays: "display",
+const deviceCategories: Record<string, { id: string; description?: string }> = {
+  Cameras: { id: "camera" },
+  "Networking Devices": {
+    id: "network",
+    description:
+      "An integration that supports a networking device such as a: switch, router, or access point.",
+  },
+  Displays: { id: "display" },
 };
 
 const program = new Command(packageJson.name)
@@ -24,7 +29,7 @@ const program = new Command(packageJson.name)
     "-c, --category <CATEGORY>",
     "The device category this integration will target.",
     (value) => {
-      const allowedValues = Object.values(deviceCategories);
+      const allowedValues = Object.values(deviceCategories).map((v) => v.id);
       if (!allowedValues.includes(value)) {
         console.error(
           `invalid --category "${value}": allowed values are: \n${allowedValues.join("\n")}`,
@@ -78,9 +83,10 @@ if (!opts.category) {
     type: "select",
     name: "category",
     message: "Which device category will your integration fall under?",
-    choices: Object.entries(deviceCategories).map(([name, id]) => ({
+    choices: Object.entries(deviceCategories).map(([name, value]) => ({
       title: name,
-      value: id,
+      value: value.id,
+      description: value.description,
     })),
   });
 
