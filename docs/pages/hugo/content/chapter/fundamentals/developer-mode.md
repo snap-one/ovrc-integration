@@ -1,8 +1,9 @@
 ---
 title: Developer Mode
 weight: 2
+draft: false
+wip: false
 ---
-
 OvrC is launched in its Integration Developer Mode when
 `ovrc integration serve` is executed, targeting a valid integration
 build directory.
@@ -42,14 +43,14 @@ on "Discovered" OvrC device pages. These developer tools live under the "Develop
 Some of the tools found on the "Developer" tab include:
 
 - a JSON-RPC tester, providing a quick and easy way to test
-  specific methods an integration implements.
-- a `manifest.json` tester, useful for building and testing
-  a manifest file against the target device.
+specific methods an integration implements.
+- a `manifest.json` tester\[^1\], useful for building and testing  
+a manifest file against the target device.
 
 ## Device Communication
 
 Prior to becoming a [certified integration developer](../submission/developer-certification.md),
-the machine running the development server[^1] _must_ be on the
+the machine running the development server\[^1\] *must* be on the
 same LAN as the target development device(s).
 
 > [!IMPORTANT]
@@ -66,13 +67,13 @@ development.
 
 In order to successfully interact with the device via
 the proxy, the user interacting with the device must
-be a certified integration developer _and_ the device
+be a certified integration developer *and* the device
 itself must be flagged as a [development device](#development-devices).
 
 > [!NOTE]
 > This local-only development server mode is referred to as **LAN Mode**.
 > Even after becoming a certified developer, **LAN Mode** can be enabled
-> by providing the `--lan` option when starting the development server[^1].
+> by providing the `--lan` option when starting the development server\[^1\].
 
 ### Development Devices
 
@@ -89,4 +90,5 @@ Instructions on where and how to request a device be
 added to your development device list can be found on the
 [developer certification](../submission/developer-certification.md) page.
 
-[^1]: The integration development server is launched when a user executes `ovrc integration serve`.
+\[^1\]: The integration development server is launched when a user executes `ovrc integration serve`.
+\[^2\]: The Manifest Tester tools is only available to [cerified integration developers](../submission/developer-certification.md).
