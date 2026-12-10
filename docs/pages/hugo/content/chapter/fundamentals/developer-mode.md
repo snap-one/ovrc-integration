@@ -44,7 +44,7 @@ Some of the tools found on the "Developer" tab include:
 
 - a JSON-RPC tester, providing a quick and easy way to test
 specific methods an integration implements.
-- a `manifest.json` tester\[^1\], useful for building and testing  
+- a `manifest.json` tester[^2], useful for building and testing  
 a manifest file against the target device.
 
 ## Device Communication
@@ -73,7 +73,7 @@ itself must be flagged as a [development device](#development-devices).
 > [!NOTE]
 > This local-only development server mode is referred to as **LAN Mode**.
 > Even after becoming a certified developer, **LAN Mode** can be enabled
-> by providing the `--lan` option when starting the development server[^2].
+> by providing the `--lan` option when starting the development server[^1].
 
 ### Development Devices
 
