@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/snap-one/ovrc-integration/refs/heads/main/schemas/json/manifest.schema.json",
   "name": "{{projectName}}",
   "description": "A simple {{category}}-oriented integration",
   "version": "0.0.1",
