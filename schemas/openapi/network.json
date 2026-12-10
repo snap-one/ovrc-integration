@@ -1,0 +1,4021 @@
+{
+  "components": {
+    "schemas": {
+      "AccessPointRadio": {
+        "properties": {
+          "bandGHz": {
+            "description": "Frequency band of the radio in GHz. E.g. 2.4, 5, 6.",
+            "format": "float",
+            "maximum": 20,
+            "minimum": 2,
+            "type": "number"
+          },
+          "channels": {
+            "$ref": "#/components/schemas/AccessPointRadioChannels",
+            "description": "The channels the radio is configured to operate on. E.g. [1, 6, 11] or [36, 40, 44, 48]."
+          },
+          "clientCount": {
+            "description": "How many clients are currently connected via this radio.",
+            "nullable": true,
+            "type": "integer"
+          },
+          "enabled": {
+            "description": "Whether the radio is currently enabled.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "An identifier used to uniquely identify it\nfrom other radios on this device.",
+            "type": "string"
+          },
+          "operationMode": {
+            "$ref": "#/components/schemas/AccessPointRadioOperationMode",
+            "description": "Details regarding operation modes associated with this radio."
+          },
+          "statistics": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccessPointRadioStatistics"
+              }
+            ],
+            "description": "Radio statistics.",
+            "nullable": true
+          },
+          "txPower": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccessPointRadioTxPower"
+              }
+            ],
+            "description": "The radio's transmit power.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "enabled",
+          "bandGHz",
+          "channels",
+          "operationMode"
+        ],
+        "type": "object"
+      },
+      "AccessPointRadioChannels": {
+        "properties": {
+          "configured": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "configured"
+        ],
+        "type": "object"
+      },
+      "AccessPointRadioOperationMode": {
+        "properties": {
+          "active": {
+            "$ref": "#/components/schemas/KeyValuePair"
+          }
+        },
+        "required": [
+          "active"
+        ],
+        "type": "object"
+      },
+      "AccessPointRadioStatistics": {
+        "properties": {
+          "bytesRx": {
+            "description": "Bytes received since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          },
+          "bytesTx": {
+            "description": "Bytes sent since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          },
+          "packetErrorsRx": {
+            "description": "Received packets that errored since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          },
+          "packetErrorsTx": {
+            "description": "Sent packets that errored since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          },
+          "packetsDroppedRx": {
+            "description": "Received packets that were dropped since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          },
+          "packetsDroppedTx": {
+            "description": "Sent packets that were dropped since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AccessPointRadioTxPower": {
+        "properties": {
+          "active": {
+            "$ref": "#/components/schemas/TxPowerRange"
+          }
+        },
+        "required": [
+          "active"
+        ],
+        "type": "object"
+      },
+      "AccessPointRadios": {
+        "properties": {
+          "radios": {
+            "items": {
+              "$ref": "#/components/schemas/AccessPointRadio"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AccessPointSSID": {
+        "description": "A wireless network as broadcast by a single radio.\n\nAn SSID broadcast on multiple bands must be returned as one entry per radio,\neach with its own id and state. For example, \"Home\" on 2.4GHz and 5GHz is\nreturned as two entries, both with the name \"Home\", each with the radioId\nof the radio broadcasting it.",
+        "properties": {
+          "broadcast": {
+            "description": "Whether the SSID is not hidden.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "bssid": {
+            "description": "The BSSID, which is the MAC address address that uniquely identifies an\naccess point's radio in a Basic Service Set.",
+            "nullable": true,
+            "type": "string"
+          },
+          "enabled": {
+            "description": "Whether the SSID is currently enabled.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Uniquely identifies this SSID on a specific radio. Must differ between\nentries that share the same name on different radios.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "description": "The SSID's name. Entries on different radios may share the same name.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "radioId": {
+            "description": "The id of the AccessPointRadio broadcasting this SSID.",
+            "type": "string"
+          },
+          "securityMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KeyValuePair"
+              }
+            ],
+            "description": "The security mode configured for this SSID. E.g. WPA3-SAE.",
+            "nullable": true
+          },
+          "vlanIds": {
+            "description": "A list of VLANs configured with this SSID.",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "radioId",
+          "name",
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "AccessPointSSIDs": {
+        "properties": {
+          "ssids": {
+            "items": {
+              "$ref": "#/components/schemas/AccessPointSSID"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Authentication": {
+        "description": "Represents a standalone authentication method or \"form\". This object serves as a mechanism to logically group fields required for authentication.\nFor example: a device may require an access token to communicate over the LAN. The integration may also support communicating via a cloud api, requiring a clientId and clientSecret.\nIn this case, the integration would return two Authentication objects, one for the LAN method and one for the cloud method, each with their respective fields and types.",
+        "properties": {
+          "fields": {
+            "description": "A list of authentication fields required for this authentication method. Each field has a type that indicates how the value should be obtained or set.",
+            "items": {
+              "$ref": "#/components/schemas/AuthenticationField"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "The unique identifier for this authentication method. This is used when setting authentication values.",
+            "type": "string"
+          },
+          "label": {
+            "description": "A short description of the authentication method. For example: \"Local Network Authentication\", \"Cloud Authentication\", etc...\nThis will be displayed to the user.",
+            "type": "string"
+          },
+          "valid": {
+            "description": "Reports the state of this authentication method. If false, one or more of the fields are missing or invalid.\nThere is no way to report the validity of an individual field within the authentication method itself.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AuthenticationField": {
+        "description": "Represents a single field within an authentication method.",
+        "properties": {
+          "credentialType": {
+            "$ref": "#/components/schemas/AuthenticationFieldCredentialType",
+            "description": "The credential type that best describes the kind\nof value stored in value."
+          },
+          "key": {
+            "description": "The unique identifier for this authentication field.",
+            "type": "string"
+          },
+          "label": {
+            "description": "A short, user-facing label describing this field. For example: \"Password\", \"Access Token\", etc...",
+            "type": "string"
+          },
+          "type": {
+            "description": "The type of this authentication field, indicating how the value should be obtained or set.\nPay close attention any specific requirements or constraints for the type being used.\n- \"STRING\": An authentication field of type string. For example: a password, pin, preshared-key, access token, etc...\n\n- \"PROMPT\": Prompt triggers an out-of-band authentication flow. For example: displaying a prompt on the device requesting permissions,\nor having a user scan a QR code. There is a 30 second timeout for a prompt to resolve.\n\nIf an authentication method's fields list contains a field of type `PROMPT`, it must be the only field present in the list.",
+            "enum": [
+              "STRING",
+              "PROMPT"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "description": "The current value of this authentication field. This typically only applies for the STRING types, but\nmay be populated for other authentication types as well.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "type",
+          "credentialType"
+        ],
+        "type": "object"
+      },
+      "AuthenticationFieldCredentialType": {
+        "properties": {
+          "type": {
+            "description": "- \"OTHER\": \n\n- \"USERNAME\": \n\n- \"CLIENTID\": \n\n- \"CLIENTSECRET\": \n\n- \"PASSWORD\": \n\n- \"ACCESSTOKEN\": \n\n- \"APIKEY\":",
+            "enum": [
+              "OTHER",
+              "USERNAME",
+              "CLIENTID",
+              "CLIENTSECRET",
+              "PASSWORD",
+              "ACCESSTOKEN",
+              "APIKEY"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "AuthenticationFieldInput": {
+        "description": "Input type for setting the value of a single authentication field.",
+        "properties": {
+          "key": {
+            "description": "The unique identifier of the authentication field to set.",
+            "type": "string"
+          },
+          "value": {
+            "description": "The value to set for this authentication field.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "type": "object"
+      },
+      "AuthenticationInput": {
+        "description": "Input type for setting authentication values on an authentication method.\nThis is only applicable for authentication methods composed of STRING fields.",
+        "properties": {
+          "fields": {
+            "description": "The list of field values to set for this authentication method.",
+            "items": {
+              "$ref": "#/components/schemas/AuthenticationFieldInput"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "The unique identifier of the authentication method to set values for.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fields"
+        ],
+        "type": "object"
+      },
+      "ChipTemperature": {
+        "properties": {
+          "current": {
+            "description": "The current temperature reported by the device\nfor the relevant hardware.",
+            "format": "float",
+            "type": "number"
+          },
+          "thresholdCritical": {
+            "description": "The threshold at which point the temperature\nhas reached a critical state on the associated hardware.",
+            "format": "float",
+            "nullable": true,
+            "type": "number"
+          },
+          "thresholdWarning": {
+            "description": "The threshold at which point the temperature\nhas reached a warning state on the associated hardware.",
+            "format": "float",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "current"
+        ],
+        "type": "object"
+      },
+      "DHCP": {
+        "properties": {
+          "addressPoolAvailable": {
+            "description": "The number of addresses within the ipRange\nthat are free.",
+            "nullable": true,
+            "type": "integer"
+          },
+          "addressPoolUsed": {
+            "description": "The number of addresses within the ipRange\nthat have been allocated.",
+            "nullable": true,
+            "type": "integer"
+          },
+          "ipRange": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IPRange"
+              }
+            ],
+            "description": "The range of IPs that can be allocated via DHCP.",
+            "nullable": true
+          },
+          "mode": {
+            "description": "The DHCP mode configured on the device.\n- \"SERVER\": DHCP exists on the network, and addressing is handled\nby this device.\n\n- \"RELAY\": DHCP exists on the network, but addressing is not handled\nby this device.\n\n- \"NONE\": This device does not handle or relay DHCP.",
+            "enum": [
+              "SERVER",
+              "RELAY",
+              "NONE"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": "object"
+      },
+      "DispatchAuthenticationPrompt": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "dispatchAuthenticationPrompt"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/DispatchAuthenticationPromptParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "DispatchAuthenticationPromptArgs": {
+        "properties": {
+          "authenticationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "authenticationId"
+        ],
+        "type": "object"
+      },
+      "DispatchAuthenticationPromptParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/DispatchAuthenticationPromptArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "id",
+                "label",
+                "valid",
+                "fields"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "DispatchAuthenticationPromptResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/DispatchAuthenticationPromptResult"
+              }
+            }
+          }
+        ]
+      },
+      "DispatchAuthenticationPromptResult": {
+        "$ref": "#/components/schemas/Authentication"
+      },
+      "DispatchFirmwareUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "dispatchFirmwareUpdate"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/DispatchFirmwareUpdateParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "DispatchFirmwareUpdateArgs": {
+        "properties": {
+          "versionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "versionId"
+        ],
+        "type": "object"
+      },
+      "DispatchFirmwareUpdateParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/DispatchFirmwareUpdateArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "version",
+                "status"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "DispatchFirmwareUpdateResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/DispatchFirmwareUpdateResult"
+              }
+            }
+          }
+        ]
+      },
+      "DispatchFirmwareUpdateResult": {
+        "$ref": "#/components/schemas/Firmware"
+      },
+      "DispatchPortPOEAtomicPowerCycle": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "dispatchPortPOEAtomicPowerCycle"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/DispatchPortPOEAtomicPowerCycleParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Atomically power cycle the specified POE port.\nAn integration communicates its support for this method\nvia the PortPOE.canAtomicPowerCycle field.\n\nThis method dispatches the power cycle, and immediately\nreturns, without waiting for the device to signal\nthe cycle has completed."
+      },
+      "DispatchPortPOEAtomicPowerCycleArgs": {
+        "properties": {
+          "portIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "portIds"
+        ],
+        "type": "object"
+      },
+      "DispatchPortPOEAtomicPowerCycleParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/DispatchPortPOEAtomicPowerCycleArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "portId",
+                "success",
+                "error"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "DispatchPortPOEAtomicPowerCycleResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/DispatchPortPOEAtomicPowerCycleResult"
+              }
+            }
+          }
+        ]
+      },
+      "DispatchPortPOEAtomicPowerCycleResult": {
+        "items": {
+          "$ref": "#/components/schemas/PortPOEPowerCycleResult"
+        },
+        "type": "array"
+      },
+      "DispatchPowerReboot": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "dispatchPowerReboot"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/DispatchPowerRebootParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Dispatch a device reboot. The integration should NOT wait until the reboot has completed.\nThe resulting boolean reflects whether the reboot was dispatched."
+      },
+      "DispatchPowerRebootArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "DispatchPowerRebootParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/DispatchPowerRebootArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "DispatchPowerRebootResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/DispatchPowerRebootResult"
+              }
+            }
+          }
+        ]
+      },
+      "DispatchPowerRebootResult": {
+        "type": "boolean"
+      },
+      "Firmware": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/FirmwareStatus"
+          },
+          "version": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FirmwareVersion"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "FirmwareStatus": {
+        "properties": {
+          "updateStatus": {
+            "description": "The current status of any ongoing firmware update operation.\n- \"UNSUPPORTED\": Indicates that the integration does not support monitoring firmware update status, or that it cannot determine the current status of a firmware update operation.\nThis DOES NOT indicate that the integration does not support firmware updates at all. See the `updateCandidates` field on the firmware type for that information.\n\n- \"READY\": Communicates that the device is ready to begin a firmware update, and supports monitoring the status of the update once it has begun.\nThis does not indicate that a firmware update is available. See the `updateCandidates` field on the firmware type for that information.\n\n- \"COMPLETE\": Indicates that the firmware update has completed successfully.\n\n- \"INPROGRESS\": Indicates that a firmware update is currently in progress.\n\n- \"FAILED\": Indicates that the firmware update has failed.",
+            "enum": [
+              "UNSUPPORTED",
+              "READY",
+              "COMPLETE",
+              "INPROGRESS",
+              "FAILED"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "updateStatus"
+        ],
+        "type": "object"
+      },
+      "FirmwareVersion": {
+        "properties": {
+          "current": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FirmwareVersionDetails"
+              }
+            ],
+            "description": "The current firmware version details for the device.",
+            "nullable": true
+          },
+          "updateCandidates": {
+            "description": "A list of firmware versions available for update.\nA non-empty list indicates that a firmware update is available and that this integration supports dispatching firmware updates.\n\nA null value indicates that the integration does not support firmware updates, or that it cannot determine if there are any updates available.\nAn empty list indicates that there are no firmware updates currently available for this device, but that the integration does support firmware updates.",
+            "items": {
+              "$ref": "#/components/schemas/FirmwareVersionDetails"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "FirmwareVersionDetails": {
+        "description": "An object describing an available firmware version for the device.",
+        "properties": {
+          "documentationUrl": {
+            "description": "A url pointing to documentation for this firmware version. This is used for display purposes in the UI when listing available firmware versions, and can be used by the user to learn more about this firmware version before deciding to update.",
+            "nullable": true,
+            "type": "string"
+          },
+          "friendlyName": {
+            "description": "A user-friendly name for this firmware version. This is used for display purposes in the UI when listing available firmware versions.",
+            "type": "string"
+          },
+          "id": {
+            "description": "A unique identifier for this firmware version. This is used when dispatching a firmware update to specify which version to update to.",
+            "type": "string"
+          },
+          "releaseDate": {
+            "description": "The date this firmware version was released.",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "releaseNotes": {
+            "description": "A description of the changes included in this firmware version. This is used for display purposes in the UI when listing available firmware versions.",
+            "nullable": true,
+            "type": "string"
+          },
+          "size": {
+            "description": "The size of the firmware file in bytes.",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "friendlyName"
+        ],
+        "type": "object"
+      },
+      "GetAuthentication": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getAuthentication"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetAuthenticationParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Authentication methods supported by the integration."
+      },
+      "GetAuthenticationArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetAuthenticationParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetAuthenticationArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "methods"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetAuthenticationResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetAuthenticationResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetAuthenticationResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/IntegrationAuthentication"
+          }
+        ],
+        "nullable": true
+      },
+      "GetFirmware": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getFirmware"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetFirmwareParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Firmware metadata reported by the device."
+      },
+      "GetFirmwareArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetFirmwareParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetFirmwareArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "version",
+                "status"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetFirmwareResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetFirmwareResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetFirmwareResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Firmware"
+          }
+        ],
+        "nullable": true
+      },
+      "GetMetadata": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getMetadata"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetMetadataParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetMetadataArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetMetadataParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetMetadataArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "userManualURL",
+                "knowledgeBaseURL",
+                "dataAcquisition"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetMetadataResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetMetadataResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetMetadataResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Metadata"
+          }
+        ],
+        "nullable": true
+      },
+      "GetNetwork": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getNetwork"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetNetworkParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetNetworkArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetNetworkParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetNetworkArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "interfaces"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetNetworkResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetNetworkResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetNetworkResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Network"
+          }
+        ],
+        "nullable": true
+      },
+      "GetPoe": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getPoe"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetPoeParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetPoeArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetPoeParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetPoeArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "budgetWatts",
+                "consumedWatts"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetPoeResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetPoeResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetPoeResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/POE"
+          }
+        ],
+        "nullable": true
+      },
+      "GetPorts": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getPorts"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetPortsParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetPortsArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetPortsParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetPortsArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "ports"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetPortsResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetPortsResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetPortsResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Ports"
+          }
+        ],
+        "nullable": true
+      },
+      "GetPower": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getPower"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetPowerParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetPowerArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetPowerParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetPowerArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "canReboot"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetPowerResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetPowerResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetPowerResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Power"
+          }
+        ],
+        "nullable": true
+      },
+      "GetSddp": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getSddp"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetSddpParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetSddpArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetSddpParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetSddpArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "enabled",
+                "canSetEnabled"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetSddpResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetSddpResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetSddpResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SDDP"
+          }
+        ],
+        "nullable": true
+      },
+      "GetSnmp": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getSnmp"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetSnmpParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetSnmpArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetSnmpCredentials": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getSnmpCredentials"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetSnmpCredentialsParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetSnmpCredentialsArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetSnmpCredentialsParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetSnmpCredentialsArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "v2ReadCommunity",
+                "v2WriteCommunity",
+                "v3ReadUser",
+                "v3WriteUser"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetSnmpCredentialsResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetSnmpCredentialsResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetSnmpCredentialsResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SNMPCredentials"
+          }
+        ],
+        "nullable": true
+      },
+      "GetSnmpParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetSnmpArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "enabled",
+                "canSetEnabled",
+                "canSetCredentials",
+                "v2",
+                "v3"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetSnmpResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetSnmpResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetSnmpResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SNMP"
+          }
+        ],
+        "nullable": true
+      },
+      "GetStatistics": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getStatistics"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetStatisticsParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetStatisticsArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetStatisticsParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetStatisticsArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "uptimeSeconds",
+                "mainChipTemperature",
+                "memory",
+                "cpu",
+                "power"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetStatisticsResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetStatisticsResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetStatisticsResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Statistics"
+          }
+        ],
+        "nullable": true
+      },
+      "GetSystem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getSystem"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetSystemParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetSystemArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetSystemParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetSystemArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "model",
+                "brand",
+                "serialNumber",
+                "contactInformation"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetSystemResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetSystemResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetSystemResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/System"
+          }
+        ],
+        "nullable": true
+      },
+      "GetVlans": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getVlans"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetVlansParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetVlansArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetVlansParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetVlansArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "vlans"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetVlansResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetVlansResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetVlansResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VLANs"
+          }
+        ],
+        "nullable": true
+      },
+      "GetWirelessNetworks": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getWirelessNetworks"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetWirelessNetworksParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetWirelessNetworksArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetWirelessNetworksParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetWirelessNetworksArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "ssids"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetWirelessNetworksResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetWirelessNetworksResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetWirelessNetworksResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AccessPointSSIDs"
+          }
+        ],
+        "nullable": true
+      },
+      "GetWirelessRadios": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "getWirelessRadios"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/GetWirelessRadiosParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "GetWirelessRadiosArgs": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetWirelessRadiosParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/GetWirelessRadiosArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "radios"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "GetWirelessRadiosResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/GetWirelessRadiosResult"
+              }
+            }
+          }
+        ]
+      },
+      "GetWirelessRadiosResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AccessPointRadios"
+          }
+        ],
+        "nullable": true
+      },
+      "IPRange": {
+        "properties": {
+          "end": {
+            "description": "The end address of this ip range.\nThe range includes its end.",
+            "format": "ipv4",
+            "type": "string"
+          },
+          "start": {
+            "description": "The start address of this ip range.\nThe range includes its start.",
+            "format": "ipv4",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "IPv4Config": {
+        "description": "The IPv4 configuration for a network interface, including the assigned address, netmask, gateway, and dns servers.",
+        "properties": {
+          "address": {
+            "description": "The IPv4 address assigned to the device.\nThis may be null if the device does not expose this information.",
+            "format": "ipv4",
+            "nullable": true,
+            "type": "string"
+          },
+          "dnsServers": {
+            "description": "A list of dns servers assigned to the device.\nThe list must return at most 3 servers.",
+            "items": {
+              "format": "ipv4",
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "gateway": {
+            "description": "The IPv4 gateway assigned to the device.",
+            "format": "ipv4",
+            "nullable": true,
+            "type": "string"
+          },
+          "netmask": {
+            "description": "The IPv4 netmask assigned to the device.",
+            "format": "ipv4",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "IPv4Settings": {
+        "description": "IPv4 network settings for a network interface, including the effective configuration, static configuration, and supported address types.",
+        "properties": {
+          "addressType": {
+            "description": "The currently active address type for this network interface.\n- \"DHCP\": Address, netmask, gateway, and DNS are obtained via DHCP.\n\n- \"DHCP_STATIC_DNS\": DHCP address, netmask, and gateway, with static DNS.\n\n- \"STATIC\": Address, netmask, gateway, and DNS are statically configured.\n\n- \"STATIC_DHCP_DNS\": Static address, netmask, and gateway, with DNS obtained via DHCP.",
+            "enum": [
+              "DHCP",
+              "DHCP_STATIC_DNS",
+              "STATIC",
+              "STATIC_DHCP_DNS",
+              null
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "addressTypes": {
+            "description": "A list of supported address types for this network interface,\nwhich can be changed if canSet is true.",
+            "items": {
+              "description": "- \"DHCP\": Address, netmask, gateway, and DNS are obtained via DHCP.\n\n- \"DHCP_STATIC_DNS\": DHCP address, netmask, and gateway, with static DNS.\n\n- \"STATIC\": Address, netmask, gateway, and DNS are statically configured.\n\n- \"STATIC_DHCP_DNS\": Static address, netmask, and gateway, with DNS obtained via DHCP.",
+              "enum": [
+                "DHCP",
+                "DHCP_STATIC_DNS",
+                "STATIC",
+                "STATIC_DHCP_DNS"
+              ],
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "canSet": {
+            "description": "Whether this interface's IPv4 configuration can be changed right now, given the \ndevice's current state. Independent of enabled and canEnable on the interface.",
+            "type": "boolean"
+          },
+          "dnsServerCount": {
+            "description": "The number of dns servers the network interface supports.\nThis value may be at most 3.",
+            "type": "integer"
+          },
+          "effective": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IPv4Config"
+              }
+            ],
+            "description": "The configuration currently in effect on this network interface.",
+            "nullable": true
+          },
+          "static": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IPv4Config"
+              }
+            ],
+            "description": "Where applicable, the static IPv4 configuration for this network interface.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "canSet",
+          "dnsServerCount"
+        ],
+        "type": "object"
+      },
+      "IPv4StaticConfigInput": {
+        "description": "The configuration for a given static network interface.",
+        "properties": {
+          "address": {
+            "description": "IPv4 address configuration for this network interface.",
+            "format": "ipv4",
+            "nullable": true,
+            "type": "string"
+          },
+          "dnsServers": {
+            "description": "DNS server configuration.",
+            "items": {
+              "format": "ipv4",
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "gateway": {
+            "description": "Gateway configuration, where applicable.",
+            "format": "ipv4",
+            "nullable": true,
+            "type": "string"
+          },
+          "netmask": {
+            "description": "Netmask configuration, where applicable.",
+            "format": "ipv4",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "IntegrationAuthentication": {
+        "description": "The container for all authentication items.",
+        "properties": {
+          "methods": {
+            "description": "A list of authentication methods required or\navailable for a user to use.",
+            "items": {
+              "$ref": "#/components/schemas/Authentication"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "KeyValuePair": {
+        "properties": {
+          "canonicalId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "friendlyName": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "friendlyName"
+        ],
+        "type": "object"
+      },
+      "Metadata": {
+        "properties": {
+          "dataAcquisition": {
+            "items": {
+              "$ref": "#/components/schemas/KeyValuePair"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "knowledgeBaseURL": {
+            "format": "uri",
+            "nullable": true,
+            "type": "string"
+          },
+          "userManualURL": {
+            "format": "uri",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Network": {
+        "description": "The device's network information.",
+        "properties": {
+          "interfaces": {
+            "description": "A list of available network interfaces on the device, such as Wi-Fi adapters and Ethernet ports.",
+            "items": {
+              "$ref": "#/components/schemas/NetworkInterface"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "NetworkConfigInput": {
+        "description": "Updates to apply to the device's network configuration.",
+        "properties": {
+          "interfaces": {
+            "description": "The interfaces to update, with their configuration.",
+            "items": {
+              "$ref": "#/components/schemas/NetworkInterfaceConfigInput"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "interfaces"
+        ],
+        "type": "object"
+      },
+      "NetworkIPv4ConfigInput": {
+        "properties": {
+          "addressType": {
+            "description": "The address type to use for the network interface.\n- \"DHCP\": Address, netmask, gateway, and DNS are obtained via DHCP.\n\n- \"DHCP_STATIC_DNS\": DHCP address, netmask, and gateway, with static DNS.\n\n- \"STATIC\": Address, netmask, gateway, and DNS are statically configured.\n\n- \"STATIC_DHCP_DNS\": Static address, netmask, and gateway, with DNS obtained via DHCP.",
+            "enum": [
+              "DHCP",
+              "DHCP_STATIC_DNS",
+              "STATIC",
+              "STATIC_DHCP_DNS"
+            ],
+            "type": "string"
+          },
+          "static": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IPv4StaticConfigInput"
+              }
+            ],
+            "description": "Static IPv4 configuration, if applicable.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "addressType"
+        ],
+        "type": "object"
+      },
+      "NetworkInterface": {
+        "description": "A network interface on the device, such as a Wi-Fi adapter or Ethernet port.",
+        "properties": {
+          "adapterType": {
+            "description": "The adapter type of this interface.\nIf the value of this field is \"UNKNOWN\",\nbut wifi is non-null, \"WIRELESS\" will be inferred as the type.\n\nA null value is equivalent to \"UNKNOWN\".\n- \"UNKNOWN\": \n\n- \"WIRED\": \n\n- \"WIRELESS\":",
+            "enum": [
+              "UNKNOWN",
+              "WIRED",
+              "WIRELESS",
+              null
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "canEnable": {
+            "description": "Whether this network interface can be enabled via the integration.\nNull indicates the integration does not support changing the enabled status of\nany network interfaces. False indicates the network interface cannot be enabled,\nbut the integration does support changing the enabled status of network interfaces\nwhere canEnable is true.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "enabled": {
+            "description": "Whether this network interface is currently enabled.",
+            "type": "boolean"
+          },
+          "friendlyName": {
+            "description": "A user-friendly name for this network interface, such as \"Wi-Fi\", \"Ethernet\", \"eth0\", etc...",
+            "type": "string"
+          },
+          "id": {
+            "description": "A unique identifier for this network interface. This is used when setting network configuration, if supported.",
+            "type": "string"
+          },
+          "ipv4": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IPv4Settings"
+              }
+            ],
+            "description": "The IPv4 settings for this network interface.",
+            "nullable": true
+          },
+          "macAddress": {
+            "description": "The network interface's mac address.",
+            "nullable": true,
+            "type": "string"
+          },
+          "wifi": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WifiInfo"
+              }
+            ],
+            "description": "Details about the Wi-Fi connection for this network interface.\nIf this value is null, it is assumed that the network interface is a wired connection.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "enabled",
+          "friendlyName"
+        ],
+        "type": "object"
+      },
+      "NetworkInterfaceConfigInput": {
+        "description": "Used when updating the network interface configuration for a device.",
+        "properties": {
+          "enabled": {
+            "description": "Whether to enable or disable this network interface.\nThis value is only relevant when the network interface canEnable field is non-null.\nA null value in this field should be treated as \"no change\" to the enabled status of the network interface.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "The unique identifier of the network interface to update the configuration for.",
+            "type": "string"
+          },
+          "ipv4": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NetworkIPv4ConfigInput"
+              }
+            ],
+            "description": "The configuration for the network interface's IPv4 settings. If null, the IPv4 configuration should not be changed.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "POE": {
+        "description": "Global device POE configuration and states.",
+        "properties": {
+          "budgetWatts": {
+            "description": "The wattage budget for POE, across the entire device.",
+            "format": "float",
+            "type": "number"
+          },
+          "consumedWatts": {
+            "description": "The actual wattage being consumed, across the entire device.",
+            "format": "float",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "Port": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/components/schemas/PortLabel"
+          },
+          "link": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PortLink"
+              }
+            ],
+            "nullable": true
+          },
+          "macAddress": {
+            "description": "The MAC address of the network interface this port belongs to,\nas seen by other devices on the network (e.g. in a router's DHCP or ARP table).",
+            "nullable": true,
+            "type": "string"
+          },
+          "networkInterfaceId": {
+            "description": "Must match the id of an interface returned in network interfaces\nwhich holds this port's IP configuration. For example, a router's \nWAN port would reference the interface with the WAN's address, \nnetmask, gateway, and DNS servers.",
+            "nullable": true,
+            "type": "string"
+          },
+          "number": {
+            "description": "The physical port's position on the device, used for ordering.\nMust be unique across all ports on the device.",
+            "nullable": true,
+            "type": "integer"
+          },
+          "poe": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PortPOE"
+              }
+            ],
+            "description": "POE information related to the current port.\nIf this value is null, it communicates the port\ndoes not support POE at all.",
+            "nullable": true
+          },
+          "statistics": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PortStatistics"
+              }
+            ],
+            "nullable": true
+          },
+          "type": {
+            "description": "- \"WAN\": \n\n- \"LAN\":",
+            "enum": [
+              "WAN",
+              "LAN"
+            ],
+            "type": "string"
+          },
+          "vlan": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PortVLAN"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "PortLabel": {
+        "properties": {
+          "canSet": {
+            "description": "If true, the integration AND device supports setting the port label.\nIf false, the integration supports settings the port label but the device does not.\nIf null, the integration never supports updating the label, regardless of whether the device does.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "factoryValue": {
+            "description": "The default label used to distinguish the port.\nEx. port's name as printed on the device, e.g. \"WAN1\", \"SFP2\", or \"Port 3\".",
+            "type": "string"
+          },
+          "validationRegex": {
+            "description": "A regular expresssion which matches only valid port label values.\nThis is used to surface invalid field values to end users in OvrC. The value passed to the integration is not guaranteed to match the provided pattern.\nIt is up to the integration to perform any necessary validation against the provided input.\n\nThe regex pattern must conform to JavaScript's regular expression syntax:\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions.",
+            "nullable": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "The port's current label.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "factoryValue",
+          "value"
+        ],
+        "type": "object"
+      },
+      "PortLabelInput": {
+        "properties": {
+          "label": {
+            "description": "The label that should be applied to the target port.",
+            "type": "string"
+          },
+          "portId": {
+            "description": "The target port id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "portId",
+          "label"
+        ],
+        "type": "object"
+      },
+      "PortLink": {
+        "properties": {
+          "duplexMode": {
+            "description": "- \"FULL\": \n\n- \"HALF\":",
+            "enum": [
+              "FULL",
+              "HALF",
+              null
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "speedMbpsMax": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "speedMbpsNegotiated": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "up": {
+            "description": "Whether the port is currently active and connected to a device.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "up"
+        ],
+        "type": "object"
+      },
+      "PortPOE": {
+        "properties": {
+          "budgetWatts": {
+            "description": "The wattage budget for POE on the current port.",
+            "format": "float",
+            "nullable": true,
+            "type": "number"
+          },
+          "canAtomicPowerCycle": {
+            "description": "Whether the current port supports atomically cycling its power.\nThis must be done in a single operation communicated to the\nnetworking device on which the port exists.\n\nMultiple requests being issued,\nsuch as a sequence of turning off the port's power,\nand then turning it back on,\ncan lead to loss of communication with the device.\n\nA null value here communicates the integration\nnever supports power cycling.\n\nIf this is true, the dispatchPortPOEAtomicPowerCycle RPC method must be supported.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "canEnable": {
+            "description": "Whether the current port supports enabling and disabling POE.\nA null value here communicates the integration itself\ndoes not support enabling POE.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "consumedWatts": {
+            "description": "The actual wattage being consumed on the current port.",
+            "format": "float",
+            "nullable": true,
+            "type": "number"
+          },
+          "enabled": {
+            "description": "Whether POE is enabled on the current port.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "PortPOEEnabledInput": {
+        "properties": {
+          "poeEnabled": {
+            "type": "boolean"
+          },
+          "portId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "portId",
+          "poeEnabled"
+        ],
+        "type": "object"
+      },
+      "PortPOEPowerCycleResult": {
+        "properties": {
+          "error": {
+            "nullable": true,
+            "type": "string"
+          },
+          "portId": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "PortStatistics": {
+        "properties": {
+          "bytesRx": {
+            "description": "Bytes received since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          },
+          "bytesTx": {
+            "description": "Bytes sent since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          },
+          "packetErrorsRx": {
+            "description": "Received packets that errored since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          },
+          "packetErrorsTx": {
+            "description": "Sent packets that errored since the last counter reset.",
+            "format": "number",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PortVLAN": {
+        "properties": {
+          "switchportMode": {
+            "description": "A string describing how VLANs are managed on this port.\n\nSome common modes include:\n\n  ACCESS mode is suitable for ports connected to end stations or end users.\n  ACCESS ports participate only in one VLAN.\n  They accept both tagged and untagged packets, but always transmit untagged packets.\n\n  DYNAMIC mode enables a custom configuration of a port.\n  The user configures the DYNAMIC port VLAN attributes such as membership, PVID, tagging, ingress filter, etc.,\n  using the settings on the Port Configuration page.\n\n  TRUNK mode is intended for ports that are connected to other switches.\n  TRUNK ports can participate in multiple VLANs and accept both tagged and untagged packets.\n  All VLANs are automatically added in this mode.\n\nAn integration is welcome to provide custom values that better describe\nthe current mode on the port (e.g. DYNAMIC DESIRABLE).",
+            "nullable": true,
+            "type": "string"
+          },
+          "taggedIds": {
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "untaggedId": {
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Ports": {
+        "properties": {
+          "ports": {
+            "items": {
+              "$ref": "#/components/schemas/Port"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Power": {
+        "properties": {
+          "canReboot": {
+            "description": "Indicates whether the device supports a reboot action.",
+            "nullable": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "RPCError": {
+        "properties": {
+          "code": {
+            "description": "JSON-RPC 2.0 error code. Codes in the range -32768 to -32000 are reserved for pre-defined errors.",
+            "type": "integer"
+          },
+          "data": {
+            "description": "Optional additional error information"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "RPCErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/RPCError"
+          },
+          "id": {
+            "type": "string"
+          },
+          "jsonrpc": {
+            "enum": [
+              "2.0"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "error"
+        ],
+        "type": "object"
+      },
+      "RPCMethod": {
+        "discriminator": {
+          "mapping": {
+            "dispatchAuthenticationPrompt": "#/components/schemas/DispatchAuthenticationPrompt",
+            "dispatchFirmwareUpdate": "#/components/schemas/DispatchFirmwareUpdate",
+            "dispatchPortPOEAtomicPowerCycle": "#/components/schemas/DispatchPortPOEAtomicPowerCycle",
+            "dispatchPowerReboot": "#/components/schemas/DispatchPowerReboot",
+            "getAuthentication": "#/components/schemas/GetAuthentication",
+            "getFirmware": "#/components/schemas/GetFirmware",
+            "getMetadata": "#/components/schemas/GetMetadata",
+            "getNetwork": "#/components/schemas/GetNetwork",
+            "getPoe": "#/components/schemas/GetPoe",
+            "getPorts": "#/components/schemas/GetPorts",
+            "getPower": "#/components/schemas/GetPower",
+            "getSddp": "#/components/schemas/GetSddp",
+            "getSnmp": "#/components/schemas/GetSnmp",
+            "getSnmpCredentials": "#/components/schemas/GetSnmpCredentials",
+            "getStatistics": "#/components/schemas/GetStatistics",
+            "getSystem": "#/components/schemas/GetSystem",
+            "getVlans": "#/components/schemas/GetVlans",
+            "getWirelessNetworks": "#/components/schemas/GetWirelessNetworks",
+            "getWirelessRadios": "#/components/schemas/GetWirelessRadios",
+            "setAuthentication": "#/components/schemas/SetAuthentication",
+            "setNetworkConfig": "#/components/schemas/SetNetworkConfig",
+            "setPortLabels": "#/components/schemas/SetPortLabels",
+            "setPortPOEEnabled": "#/components/schemas/SetPortPOEEnabled",
+            "setSDDPEnabled": "#/components/schemas/SetSDDPEnabled",
+            "setSNMPCredentials": "#/components/schemas/SetSNMPCredentials",
+            "setSNMPEnabled": "#/components/schemas/SetSNMPEnabled"
+          },
+          "propertyName": "method"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DispatchAuthenticationPrompt"
+          },
+          {
+            "$ref": "#/components/schemas/DispatchFirmwareUpdate"
+          },
+          {
+            "$ref": "#/components/schemas/DispatchPortPOEAtomicPowerCycle"
+          },
+          {
+            "$ref": "#/components/schemas/DispatchPowerReboot"
+          },
+          {
+            "$ref": "#/components/schemas/GetAuthentication"
+          },
+          {
+            "$ref": "#/components/schemas/GetFirmware"
+          },
+          {
+            "$ref": "#/components/schemas/GetMetadata"
+          },
+          {
+            "$ref": "#/components/schemas/GetNetwork"
+          },
+          {
+            "$ref": "#/components/schemas/GetPoe"
+          },
+          {
+            "$ref": "#/components/schemas/GetPorts"
+          },
+          {
+            "$ref": "#/components/schemas/GetPower"
+          },
+          {
+            "$ref": "#/components/schemas/GetSddp"
+          },
+          {
+            "$ref": "#/components/schemas/GetSnmp"
+          },
+          {
+            "$ref": "#/components/schemas/GetSnmpCredentials"
+          },
+          {
+            "$ref": "#/components/schemas/GetStatistics"
+          },
+          {
+            "$ref": "#/components/schemas/GetSystem"
+          },
+          {
+            "$ref": "#/components/schemas/GetVlans"
+          },
+          {
+            "$ref": "#/components/schemas/GetWirelessNetworks"
+          },
+          {
+            "$ref": "#/components/schemas/GetWirelessRadios"
+          },
+          {
+            "$ref": "#/components/schemas/SetAuthentication"
+          },
+          {
+            "$ref": "#/components/schemas/SetNetworkConfig"
+          },
+          {
+            "$ref": "#/components/schemas/SetPortLabels"
+          },
+          {
+            "$ref": "#/components/schemas/SetPortPOEEnabled"
+          },
+          {
+            "$ref": "#/components/schemas/SetSDDPEnabled"
+          },
+          {
+            "$ref": "#/components/schemas/SetSNMPCredentials"
+          },
+          {
+            "$ref": "#/components/schemas/SetSNMPEnabled"
+          }
+        ]
+      },
+      "RPCMethodResult": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "jsonrpc": {
+            "enum": [
+              "2.0"
+            ],
+            "type": "string"
+          },
+          "result": {
+            "description": "The method result. Type is defined by the specific method."
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "result"
+        ],
+        "type": "object"
+      },
+      "RPCMethods": {
+        "items": {
+          "$ref": "#/components/schemas/RPCMethod"
+        },
+        "type": "array"
+      },
+      "RPCRequestBase": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "jsonrpc": {
+            "enum": [
+              "2.0"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id"
+        ],
+        "type": "object"
+      },
+      "RPCSuccessResponse": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DispatchAuthenticationPromptResponse"
+          },
+          {
+            "$ref": "#/components/schemas/DispatchFirmwareUpdateResponse"
+          },
+          {
+            "$ref": "#/components/schemas/DispatchPortPOEAtomicPowerCycleResponse"
+          },
+          {
+            "$ref": "#/components/schemas/DispatchPowerRebootResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetAuthenticationResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetFirmwareResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetMetadataResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetNetworkResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetPoeResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetPortsResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetPowerResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetSddpResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetSnmpResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetSnmpCredentialsResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetStatisticsResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetSystemResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetVlansResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetWirelessNetworksResponse"
+          },
+          {
+            "$ref": "#/components/schemas/GetWirelessRadiosResponse"
+          },
+          {
+            "$ref": "#/components/schemas/SetAuthenticationResponse"
+          },
+          {
+            "$ref": "#/components/schemas/SetNetworkConfigResponse"
+          },
+          {
+            "$ref": "#/components/schemas/SetPortLabelsResponse"
+          },
+          {
+            "$ref": "#/components/schemas/SetPortPOEEnabledResponse"
+          },
+          {
+            "$ref": "#/components/schemas/SetSDDPEnabledResponse"
+          },
+          {
+            "$ref": "#/components/schemas/SetSNMPCredentialsResponse"
+          },
+          {
+            "$ref": "#/components/schemas/SetSNMPEnabledResponse"
+          }
+        ]
+      },
+      "SDDP": {
+        "properties": {
+          "canSetEnabled": {
+            "description": "Whether SDDP can be enabled or disabled right now.\nNull indicates the integration does not support enabling or disabling SDDP.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "SNMP": {
+        "description": "The device's SNMP agent configuration.",
+        "properties": {
+          "canSetCredentials": {
+            "description": "Whether communities and v3 users can be changed right now.\nNull indicates the integration does not support setting SNMP credentials.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "canSetEnabled": {
+            "description": "Whether SNMP can be enabled or disabled right now.\nNull indicates the integration does not support enabling or disabling SNMP.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "enabled": {
+            "description": "Whether the SNMP agent is enabled.\nNull if the device has no global toggle; see v2.enabled and v3.enabled.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "v2": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv2"
+              }
+            ],
+            "description": "SNMPv1/v2c settings. Null if the device does not support v1/v2c.",
+            "nullable": true
+          },
+          "v3": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv3"
+              }
+            ],
+            "description": "SNMPv3 settings. Null if the device does not support v3.",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "SNMPCredential": {
+        "description": "A secret value, such as a community string or passphrase.",
+        "properties": {
+          "credentialType": {
+            "$ref": "#/components/schemas/AuthenticationFieldCredentialType"
+          },
+          "value": {
+            "description": "Null if the device does not expose the value.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "credentialType"
+        ],
+        "type": "object"
+      },
+      "SNMPCredentialInput": {
+        "properties": {
+          "value": {
+            "description": "Null keeps the current value.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SNMPCredentials": {
+        "description": "SNMP secrets. Served live from the device, never cached.",
+        "properties": {
+          "v2ReadCommunity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPCredential"
+              }
+            ],
+            "description": "Null if read-only v1/v2c access is not configured.",
+            "nullable": true
+          },
+          "v2WriteCommunity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPCredential"
+              }
+            ],
+            "description": "Null if read-write v1/v2c access is not configured.",
+            "nullable": true
+          },
+          "v3ReadUser": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv3UserCredentials"
+              }
+            ],
+            "description": "Null if the v3 read-only user is not configured.",
+            "nullable": true
+          },
+          "v3WriteUser": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv3UserCredentials"
+              }
+            ],
+            "description": "Null if the v3 read-write user is not configured.",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "SNMPCredentialsInput": {
+        "properties": {
+          "v2": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv2CredentialsInput"
+              }
+            ],
+            "description": "Null leaves the v1/v2c communities unchanged.",
+            "nullable": true
+          },
+          "v3": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv3UsersInput"
+              }
+            ],
+            "description": "Null leaves the v3 users unchanged.",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "SNMPEnabledInput": {
+        "description": "Null fields are left unchanged.",
+        "properties": {
+          "enabled": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "v2Enabled": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "v3Enabled": {
+            "nullable": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "SNMPv2": {
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "readAccess": {
+            "description": "Whether a read-only community is configured.",
+            "type": "boolean"
+          },
+          "writeAccess": {
+            "description": "Whether a read-write community is configured.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "readAccess",
+          "writeAccess"
+        ],
+        "type": "object"
+      },
+      "SNMPv2CredentialsInput": {
+        "description": "Replaces the v1/v2c communities.",
+        "properties": {
+          "readCommunity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPCredentialInput"
+              }
+            ],
+            "description": "Null removes read-only access.",
+            "nullable": true
+          },
+          "writeCommunity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPCredentialInput"
+              }
+            ],
+            "description": "Null removes read-write access.",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "SNMPv3": {
+        "properties": {
+          "authProtocols": {
+            "description": "The authentication protocols this device supports.",
+            "items": {
+              "description": "- \"MD5\": \n\n- \"SHA\": \n\n- \"SHA224\": \n\n- \"SHA256\": \n\n- \"SHA384\": \n\n- \"SHA512\":",
+              "enum": [
+                "MD5",
+                "SHA",
+                "SHA224",
+                "SHA256",
+                "SHA384",
+                "SHA512"
+              ],
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "privProtocols": {
+            "description": "The privacy protocols this device supports.",
+            "items": {
+              "description": "- \"DES\": \n\n- \"TRIPLE_DES\": \n\n- \"AES128\": \n\n- \"AES192\": \n\n- \"AES256\":",
+              "enum": [
+                "DES",
+                "TRIPLE_DES",
+                "AES128",
+                "AES192",
+                "AES256"
+              ],
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "readUser": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv3User"
+              }
+            ],
+            "description": "The user granted read-only access. Null if not configured.",
+            "nullable": true
+          },
+          "writeUser": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv3User"
+              }
+            ],
+            "description": "The user granted read-write access. Null if not configured.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "SNMPv3User": {
+        "properties": {
+          "authProtocol": {
+            "description": "Null indicates no authentication.\n- \"MD5\": \n\n- \"SHA\": \n\n- \"SHA224\": \n\n- \"SHA256\": \n\n- \"SHA384\": \n\n- \"SHA512\":",
+            "enum": [
+              "MD5",
+              "SHA",
+              "SHA224",
+              "SHA256",
+              "SHA384",
+              "SHA512",
+              null
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "privProtocol": {
+            "description": "Null indicates no encryption. Requires authProtocol.\n- \"DES\": \n\n- \"TRIPLE_DES\": \n\n- \"AES128\": \n\n- \"AES192\": \n\n- \"AES256\":",
+            "enum": [
+              "DES",
+              "TRIPLE_DES",
+              "AES128",
+              "AES192",
+              "AES256",
+              null
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "type": "object"
+      },
+      "SNMPv3UserCredentials": {
+        "properties": {
+          "authPassphrase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPCredential"
+              }
+            ],
+            "nullable": true
+          },
+          "privPassphrase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPCredential"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "SNMPv3UserInput": {
+        "properties": {
+          "authPassphrase": {
+            "description": "Null keeps the current value.\nRequired when authProtocol changes or the user is new.",
+            "nullable": true,
+            "type": "string"
+          },
+          "authProtocol": {
+            "description": "Null disables authentication.\n- \"MD5\": \n\n- \"SHA\": \n\n- \"SHA224\": \n\n- \"SHA256\": \n\n- \"SHA384\": \n\n- \"SHA512\":",
+            "enum": [
+              "MD5",
+              "SHA",
+              "SHA224",
+              "SHA256",
+              "SHA384",
+              "SHA512",
+              null
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "privPassphrase": {
+            "description": "Null keeps the current value.\nRequired when privProtocol changes or the user is new.",
+            "nullable": true,
+            "type": "string"
+          },
+          "privProtocol": {
+            "description": "Null disables encryption. Requires authProtocol.\n- \"DES\": \n\n- \"TRIPLE_DES\": \n\n- \"AES128\": \n\n- \"AES192\": \n\n- \"AES256\":",
+            "enum": [
+              "DES",
+              "TRIPLE_DES",
+              "AES128",
+              "AES192",
+              "AES256",
+              null
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "type": "object"
+      },
+      "SNMPv3UsersInput": {
+        "description": "Replaces the v3 users.",
+        "properties": {
+          "readUser": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv3UserInput"
+              }
+            ],
+            "description": "Null removes the read-only user.",
+            "nullable": true
+          },
+          "writeUser": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SNMPv3UserInput"
+              }
+            ],
+            "description": "Null removes the read-write user.",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "SetAuthentication": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "setAuthentication"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/SetAuthenticationParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "SetAuthenticationArgs": {
+        "properties": {
+          "auth": {
+            "$ref": "#/components/schemas/AuthenticationInput"
+          }
+        },
+        "required": [
+          "auth"
+        ],
+        "type": "object"
+      },
+      "SetAuthenticationParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/SetAuthenticationArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "id",
+                "label",
+                "valid",
+                "fields"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "SetAuthenticationResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/SetAuthenticationResult"
+              }
+            }
+          }
+        ]
+      },
+      "SetAuthenticationResult": {
+        "$ref": "#/components/schemas/Authentication"
+      },
+      "SetNetworkConfig": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "setNetworkConfig"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/SetNetworkConfigParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "SetNetworkConfigArgs": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/NetworkConfigInput"
+          }
+        },
+        "required": [
+          "config"
+        ],
+        "type": "object"
+      },
+      "SetNetworkConfigParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/SetNetworkConfigArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "interfaces"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "SetNetworkConfigResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/SetNetworkConfigResult"
+              }
+            }
+          }
+        ]
+      },
+      "SetNetworkConfigResult": {
+        "$ref": "#/components/schemas/Network"
+      },
+      "SetPortLabels": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "setPortLabels"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/SetPortLabelsParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "SetPortLabelsArgs": {
+        "properties": {
+          "updates": {
+            "items": {
+              "$ref": "#/components/schemas/PortLabelInput"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "updates"
+        ],
+        "type": "object"
+      },
+      "SetPortLabelsParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/SetPortLabelsArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "id",
+                "number",
+                "label",
+                "type",
+                "macAddress",
+                "networkInterfaceId",
+                "vlan",
+                "link",
+                "statistics",
+                "poe"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "SetPortLabelsResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/SetPortLabelsResult"
+              }
+            }
+          }
+        ]
+      },
+      "SetPortLabelsResult": {
+        "items": {
+          "$ref": "#/components/schemas/Port"
+        },
+        "type": "array"
+      },
+      "SetPortPOEEnabled": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "setPortPOEEnabled"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/SetPortPOEEnabledParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Used to enable or disable POE on the specified port.\nSupport for this method is communicated via the\nPortPOE.canSetEnabled field."
+      },
+      "SetPortPOEEnabledArgs": {
+        "properties": {
+          "updates": {
+            "items": {
+              "$ref": "#/components/schemas/PortPOEEnabledInput"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "updates"
+        ],
+        "type": "object"
+      },
+      "SetPortPOEEnabledParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/SetPortPOEEnabledArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "id",
+                "number",
+                "label",
+                "type",
+                "macAddress",
+                "networkInterfaceId",
+                "vlan",
+                "link",
+                "statistics",
+                "poe"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "SetPortPOEEnabledResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/SetPortPOEEnabledResult"
+              }
+            }
+          }
+        ]
+      },
+      "SetPortPOEEnabledResult": {
+        "items": {
+          "$ref": "#/components/schemas/Port"
+        },
+        "type": "array"
+      },
+      "SetSDDPEnabled": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "setSDDPEnabled"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/SetSDDPEnabledParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "SetSDDPEnabledArgs": {
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "SetSDDPEnabledParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/SetSDDPEnabledArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "enabled",
+                "canSetEnabled"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "SetSDDPEnabledResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/SetSDDPEnabledResult"
+              }
+            }
+          }
+        ]
+      },
+      "SetSDDPEnabledResult": {
+        "$ref": "#/components/schemas/SDDP"
+      },
+      "SetSNMPCredentials": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "setSNMPCredentials"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/SetSNMPCredentialsParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "SetSNMPCredentialsArgs": {
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/SNMPCredentialsInput"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "SetSNMPCredentialsParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/SetSNMPCredentialsArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "enabled",
+                "canSetEnabled",
+                "canSetCredentials",
+                "v2",
+                "v3"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "SetSNMPCredentialsResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/SetSNMPCredentialsResult"
+              }
+            }
+          }
+        ]
+      },
+      "SetSNMPCredentialsResult": {
+        "$ref": "#/components/schemas/SNMP"
+      },
+      "SetSNMPEnabled": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCRequestBase"
+          },
+          {
+            "properties": {
+              "method": {
+                "enum": [
+                  "setSNMPEnabled"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/SetSNMPEnabledParams"
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "SetSNMPEnabledArgs": {
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/SNMPEnabledInput"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "SetSNMPEnabledParams": {
+        "properties": {
+          "args": {
+            "$ref": "#/components/schemas/SetSNMPEnabledArgs"
+          },
+          "includeFields": {
+            "items": {
+              "enum": [
+                "enabled",
+                "canSetEnabled",
+                "canSetCredentials",
+                "v2",
+                "v3"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "type": "object"
+      },
+      "SetSNMPEnabledResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RPCMethodResult"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/SetSNMPEnabledResult"
+              }
+            }
+          }
+        ]
+      },
+      "SetSNMPEnabledResult": {
+        "$ref": "#/components/schemas/SNMP"
+      },
+      "Statistics": {
+        "properties": {
+          "cpu": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StatisticsCPU"
+              }
+            ],
+            "description": "System cpu statistics, reported by the device.",
+            "nullable": true
+          },
+          "mainChipTemperature": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChipTemperature"
+              }
+            ],
+            "description": "Temperature details related to the device's main chip.",
+            "nullable": true
+          },
+          "memory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StatisticsMemory"
+              }
+            ],
+            "description": "System memory statistics, reported by the device.",
+            "nullable": true
+          },
+          "power": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StatisticsPower"
+              }
+            ],
+            "description": "System power statistics, reported by the device.",
+            "nullable": true
+          },
+          "uptimeSeconds": {
+            "description": "The number of seconds since the device\nwas last booted.",
+            "format": "number",
+            "minLength": 0,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "StatisticsCPU": {
+        "properties": {
+          "load": {
+            "description": "CPU load percentage.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "load"
+        ],
+        "type": "object"
+      },
+      "StatisticsMemory": {
+        "properties": {
+          "totalBytes": {
+            "description": "The total amount of memory capacity (free and in use),\nreported in bytes.",
+            "format": "number",
+            "type": "string"
+          },
+          "usedBytes": {
+            "description": "The total amount of memory currently allocated or used,\nreported in bytes.",
+            "format": "number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "usedBytes",
+          "totalBytes"
+        ],
+        "type": "object"
+      },
+      "StatisticsPower": {
+        "properties": {
+          "powerDrawWatts": {
+            "description": "The total power draw of the device,\nin watts.",
+            "format": "float",
+            "type": "number"
+          }
+        },
+        "required": [
+          "powerDrawWatts"
+        ],
+        "type": "object"
+      },
+      "System": {
+        "properties": {
+          "brand": {
+            "nullable": true,
+            "type": "string"
+          },
+          "contactInformation": {
+            "description": "The name, email or both of who to contact about the device.",
+            "nullable": true,
+            "type": "string"
+          },
+          "model": {
+            "nullable": true,
+            "type": "string"
+          },
+          "serialNumber": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TxPowerRange": {
+        "properties": {
+          "dBmMax": {
+            "format": "float",
+            "type": "number"
+          },
+          "dBmMin": {
+            "format": "float",
+            "nullable": true,
+            "type": "number"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "dBmMax"
+        ],
+        "type": "object"
+      },
+      "VLAN": {
+        "properties": {
+          "description": {
+            "description": "A detailed description of this VLAN.",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "A user-friendly title for\nthis VLAN.",
+            "nullable": true,
+            "type": "string"
+          },
+          "networkConfiguration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VLANConfiguration"
+              }
+            ],
+            "nullable": true
+          },
+          "vid": {
+            "description": "The unique identifier for this VLAN.",
+            "maximum": 4094,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "vid"
+        ],
+        "type": "object"
+      },
+      "VLANConfiguration": {
+        "properties": {
+          "dhcp": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DHCP"
+              }
+            ],
+            "description": "The DHCP configuration of the current VLAN.",
+            "nullable": true
+          },
+          "gateway": {
+            "format": "ipv4",
+            "nullable": true,
+            "type": "string"
+          },
+          "netmask": {
+            "format": "ipv4",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "VLANs": {
+        "properties": {
+          "vlans": {
+            "items": {
+              "$ref": "#/components/schemas/VLAN"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "WifiInfo": {
+        "properties": {
+          "ssid": {
+            "description": "The SSID of the currently connected Wi-Fi network, if applicable.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/rpc": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RPCMethods"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/RPCSuccessResponse"
+                      },
+                      {
+                        "$ref": "#/components/schemas/RPCErrorResponse"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "JSON-RPC response"
+          }
+        }
+      }
+    }
+  }
+}
