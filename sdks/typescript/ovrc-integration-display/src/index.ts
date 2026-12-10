@@ -68,6 +68,12 @@ export type Authentication = {
    */
   label?: string;
   /**
+   * @description Flags this authentication method as optional,
+   *     meaning that the end-user will not be proactively
+   *     notified when the "valid" field is false.
+   */
+  optional?: boolean | null;
+  /**
    * @description Reports the state of this authentication method. If false, one or more of the fields are missing or invalid.
    *     There is no way to report the validity of an individual field within the authentication method itself.
    */
@@ -75,6 +81,11 @@ export type Authentication = {
 };
 /** @description Represents a single field within an authentication method. */
 export type AuthenticationField = {
+  /**
+   * @description Used to specify autocomplete options
+   *     for the authentication field.
+   */
+  autocomplete?: FieldAutocomplete | null;
   /**
    * @description The credential type that best describes the kind
    *     of value stored in value.
@@ -84,6 +95,8 @@ export type AuthenticationField = {
   key: string;
   /** @description A short, user-facing label describing this field. For example: "Password", "Access Token", etc... */
   label: string;
+  /** @description Whether this field should be treated as an optional input in the UI. */
+  optional?: boolean | null;
   /**
    * @description The type of this authentication field, indicating how the value should be obtained or set.
    *     Pay close attention any specific requirements or constraints for the type being used.
@@ -192,7 +205,7 @@ export type DispatchAuthenticationPromptArgs = {
 };
 export type DispatchAuthenticationPromptParams = {
   args: DispatchAuthenticationPromptArgs;
-  includeFields?: ("id" | "label" | "valid" | "fields")[];
+  includeFields?: ("id" | "label" | "valid" | "optional" | "fields")[];
 };
 export type DispatchAuthenticationPromptResponse = RPCMethodResult & {
   result?: DispatchAuthenticationPromptResult;
@@ -244,6 +257,16 @@ export type DispatchPowerRebootResponse = RPCMethodResult & {
   result?: DispatchPowerRebootResult;
 };
 export type DispatchPowerRebootResult = boolean;
+export type FieldAutocomplete = {
+  /** @description A list of options available for the field. */
+  options: string[];
+  /**
+   * @description If strict is true the UI will require
+   *     the value be one of the provided options
+   *     in order for the form to be considered valid.
+   */
+  strict?: boolean | null;
+};
 export type Firmware = {
   status?: FirmwareStatus;
   version?: FirmwareVersion | null;
@@ -1282,7 +1305,7 @@ export type SetAuthenticationArgs = {
 };
 export type SetAuthenticationParams = {
   args: SetAuthenticationArgs;
-  includeFields?: ("id" | "label" | "valid" | "fields")[];
+  includeFields?: ("id" | "label" | "valid" | "optional" | "fields")[];
 };
 export type SetAuthenticationResponse = RPCMethodResult & {
   result?: SetAuthenticationResult;
@@ -2206,6 +2229,15 @@ export type methodDispatchAuthenticationPromptResult = {
     | ((args: DispatchAuthenticationPromptArgs) => Promise<boolean>)
     | boolean;
   /**
+   * Flags this authentication method as optional,
+   * meaning that the end-user will not be proactively
+   * notified when the "valid" field is false.
+   */
+  optional?:
+    | ((args: DispatchAuthenticationPromptArgs) => Promise<boolean | null>)
+    | boolean
+    | null;
+  /**
    * A list of authentication fields required for this authentication method. Each field has a type that indicates how the value should be obtained or set.
    */
   fields?:
@@ -2640,6 +2672,15 @@ export type methodSetAuthenticationResult = {
    * There is no way to report the validity of an individual field within the authentication method itself.
    */
   valid?: ((args: SetAuthenticationArgs) => Promise<boolean>) | boolean;
+  /**
+   * Flags this authentication method as optional,
+   * meaning that the end-user will not be proactively
+   * notified when the "valid" field is false.
+   */
+  optional?:
+    | ((args: SetAuthenticationArgs) => Promise<boolean | null>)
+    | boolean
+    | null;
   /**
    * A list of authentication fields required for this authentication method. Each field has a type that indicates how the value should be obtained or set.
    */

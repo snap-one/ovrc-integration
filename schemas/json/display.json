@@ -132,6 +132,13 @@
           "description": "A short description of the authentication method. For example: \"Local Network Authentication\", \"Cloud Authentication\", etc...\nThis will be displayed to the user.",
           "type": "string"
         },
+        "optional": {
+          "description": "Flags this authentication method as optional,\nmeaning that the end-user will not be proactively\nnotified when the \"valid\" field is false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "valid": {
           "description": "Reports the state of this authentication method. If false, one or more of the fields are missing or invalid.\nThere is no way to report the validity of an individual field within the authentication method itself.",
           "type": "boolean"
@@ -142,6 +149,17 @@
     "AuthenticationField": {
       "description": "Represents a single field within an authentication method.",
       "properties": {
+        "autocomplete": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldAutocomplete"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Used to specify autocomplete options\nfor the authentication field."
+        },
         "credentialType": {
           "$ref": "#/$defs/AuthenticationFieldCredentialType",
           "description": "The credential type that best describes the kind\nof value stored in value."
@@ -153,6 +171,13 @@
         "label": {
           "description": "A short, user-facing label describing this field. For example: \"Password\", \"Access Token\", etc...",
           "type": "string"
+        },
+        "optional": {
+          "description": "Whether this field should be treated as an optional input in the UI.",
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "type": {
           "description": "The type of this authentication field, indicating how the value should be obtained or set.\nPay close attention any specific requirements or constraints for the type being used.\n- \"STRING\": An authentication field of type string. For example: a password, pin, preshared-key, access token, etc...\n\n- \"PROMPT\": Prompt triggers an out-of-band authentication flow. For example: displaying a prompt on the device requesting permissions,\nor having a user scan a QR code. There is a 30 second timeout for a prompt to resolve.\n\nIf an authentication method's fields list contains a field of type `PROMPT`, it must be the only field present in the list.",
@@ -368,6 +393,7 @@
               "id",
               "label",
               "valid",
+              "optional",
               "fields"
             ],
             "type": "string"
@@ -535,6 +561,28 @@
     },
     "DispatchPowerRebootResult": {
       "type": "boolean"
+    },
+    "FieldAutocomplete": {
+      "properties": {
+        "options": {
+          "description": "A list of options available for the field.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "strict": {
+          "description": "If strict is true the UI will require\nthe value be one of the provided options\nin order for the form to be considered valid.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "type": "object"
     },
     "Firmware": {
       "properties": {
@@ -3567,6 +3615,7 @@
               "id",
               "label",
               "valid",
+              "optional",
               "fields"
             ],
             "type": "string"
